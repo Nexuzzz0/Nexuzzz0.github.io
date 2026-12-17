@@ -1,0 +1,22 @@
+(() => {
+ const host=document.getElementById('night-house'); if(!host)return;
+ const root=host.attachShadow({mode:'open'});
+ root.innerHTML=`<style>
+ *{box-sizing:border-box}section{border-radius:20px;overflow:hidden;background:linear-gradient(#191c34,#433e5a 67%,#252339);color:#fff4df;font:14px/1.6 system-ui,sans-serif;margin:0 0 32px;padding:20px clamp(10px,4vw,24px);text-align:center}header,footer{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}header img{border-radius:50%;width:42px;height:42px}header b{font-size:20px;margin-right:auto}output{font:13px monospace;color:#ffe3a1}p{color:#dedceb;margin:12px auto}main{position:relative;isolation:isolate;padding-top:44px;background:radial-gradient(circle at 14% 13%,#ffe7ae 1px,transparent 2px),radial-gradient(circle at 70% 24%,#fff 1px,transparent 2px);background-size:79px 91px,135px 97px}main:before{content:'';position:absolute;top:0;right:6%;width:38px;height:38px;border-radius:50%;box-shadow:-10px 5px #ffdf95;transform:rotate(-23deg);z-index:-1}main:after{content:'';position:absolute;inset:45% 0 0;background:#222337;clip-path:polygon(0 24%,8% 24%,8% 40%,17% 40%,17% 12%,68% 12%,68% 48%,87% 48%,87% 20%,96% 20%,96% 6%,100% 6%,100% 100%,0 100%);z-index:-1}
+ .house{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(10px,2vw,17px);background:#57516a;border:5px solid #302f47;border-top:10px solid #8c7890;padding:16px;width:min(100%,250px);margin:auto;position:relative}.house:before{content:'';position:absolute;left:12%;bottom:calc(100% + 10px);width:24px;height:21px;background:#5c5369;border-top:5px solid #91829b}
+ button{cursor:pointer;color:inherit;font:inherit;touch-action:manipulation;background:#39384f;border:1px solid #77758b;border-radius:10px;min-height:44px;min-width:44px;padding:5px 12px}button:disabled{cursor:default;opacity:.55}button:focus-visible,button.hint{outline:3px dashed #aaffec;outline-offset:3px}.house button{aspect-ratio:1;min-width:0;padding:0;border:4px solid #2a293d;border-radius:5px;background:#282b43;position:relative;box-shadow:0 4px #94859a;transition:background .18s,box-shadow .18s}.house button:before,.house button:after{content:'';position:absolute;inset:0 47%;background:#39354b}.house button:after{inset:43% 0 50%}.house button[aria-pressed=true]{background:#ffdf8b;box-shadow:0 4px #ffeab6,0 0 18px #ffbe5959}.house button:hover:not(:disabled){border-color:#d8d4f2}aside{padding:12px 0;color:#ffe39d}footer{justify-content:center}footer button:last-child{background:#ffdf95;color:#30283a;border-color:transparent;font-weight:600}@media(prefers-reduced-motion:reduce){button{transition:none!important}}
+ </style><section aria-label="小猫熄灯"><header><img src="/cat.svg" alt=""><b>小猫熄灯</b><output></output></header><p>点一扇窗，它和上下左右的窗都会切换亮暗。<br>帮小猫关掉所有灯。</p><main><div class="house"></div></main><aside aria-live="polite"></aside><footer><button>撤销</button><button>重来</button><button>提示一步</button></footer></section>`;
+ const q=s=>root.querySelector(s),[undo,reset,action]=root.querySelectorAll('footer button');
+ const levels=[[4],[0,8],[1,4,5],[0,2,6,8],[0,1,4,6,7],[0,2,3,5,6,7],[0,1,3,4,5,7,8],[0,1,2,3,5,6,7,8],[0,1,2,3,4,5,6,7,8]];
+ let level=0,history=[],pending=new Set();
+ const adjacent=(a,b)=>Math.abs(a%3-b%3)+Math.abs(Math.floor(a/3)-Math.floor(b/3))<=1;
+ const cells=Array.from({length:9},(_,i)=>{const b=document.createElement('button');q('.house').append(b);b.onclick=()=>{if(!pending.size)return;history.push(i);flip(i);render()};return b});
+ function flip(i){if(pending.has(i))pending.delete(i);else pending.add(i)}
+ function render(){let lit=0;cells.forEach((b,i)=>{const on=[...pending].filter(j=>adjacent(i,j)).length%2;lit+=on;b.className='';b.disabled=!pending.size;b.setAttribute('aria-pressed',String(Boolean(on)));b.setAttribute('aria-label',`${Math.floor(i/3)+1}排${i%3+1}列，${on?'亮':'暗'}`)});
+ q('output').textContent=`第 ${level+1}/9 关 · ${history.length} 步`;undo.disabled=!history.length;
+ q('aside').textContent=lit?`还有 ${lit} 盏灯亮着`:(level===8?'九栋楼都睡了。小猫下班！':'晚安，这栋楼。')+` 用了 ${history.length} 步`;
+ action.textContent=lit?'提示一步':level===8?'再玩一次':'下一关';if(!lit)action.focus({preventScroll:true})}
+ function start(){history=[];pending=new Set(levels[level]);render()}
+ undo.onclick=()=>{if(history.length){flip(history.pop());render()}};reset.onclick=start;
+ action.onclick=()=>{if(!pending.size){level=(level+1)%levels.length;start();return}const i=[...pending][0];cells[i].className='hint';q('aside').textContent=`试试第 ${Math.floor(i/3)+1} 排、第 ${i%3+1} 列的窗`};start();
+})();
