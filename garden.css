@@ -1,0 +1,36 @@
+.garden-chart {
+  --mist:#d6e5ef; --hill:#aac4d3; --pines:#859fa9; --valley:#b9d1c7; --near:#79a69d; --grass:#557f80;
+  --soil:#628f88; --light:#fff6d5; --sun:#edb65a; --roof:#be7750; --stem:#226269; --petal:#f6cc68; --leaf:#307f8f;
+  --sky: #cfe6f6; --bird:#688aa6; --fog:#f6efe2; --back:#fdfaf4;
+  --github-calendar-empty:color-mix(in srgb,#70909d 14%,transparent);
+  --github-calendar-color:#297886;
+  position: relative;
+}
+[data-night=true] .garden-chart {
+  --mist:#414e64; --hill:#364857; --pines:#253844; --valley:#354d4d; --near:#264349; --grass:#58858b;
+  --soil:#1c3540; --light:#fce0a1; --sun:#fbe2a5; --roof:#8a533b; --stem:#71bbb9; --petal:#ffdf94; --leaf:#5caba9;
+  --sky:#202e44; --bird:#9cabb4; --fog:#998279; --back:#e3c59e;
+  --github-calendar-empty:color-mix(in srgb,#b5cad3 13%,transparent);
+  --github-calendar-color:#61c9bd;
+}
+.garden-chart .g-plate { overflow:hidden; margin:0 auto 9px; border-radius:12px; background:linear-gradient(175deg,var(--sky),var(--fog) 85%); position:relative; }
+.garden-chart .g-plate > svg { width:100%; height:auto; display:block; }
+.garden-chart .github-calendar-grid { display:block; }
+.garden-chart .github-calendar-grid svg { margin:auto; color:var(--quiet,#687582); }
+.garden-chart .github-calendar-grid rect {rx:3px;}
+.garden-chart .github-calendar-grid rect.g-current {stroke:var(--stem);stroke-width:1.4px;}
+.garden-chart .g-night, [data-night=true] .garden-chart .g-day {display:none}
+[data-night=true] .garden-chart .g-night {display:inline}
+.g-title { display:flex; align-items:center; gap:6px }
+.g-title .g-count { margin-left:auto; color:var(--quiet,#687582);font:11px/1.3 ui-monospace,monospace;letter-spacing:0;text-transform:none; }
+.garden-chart .g-detail { pointer-events:none; position:absolute; z-index:2; padding:5px 9px; border-radius:7px; color:var(--sheet,white); background:var(--ink,#293442); font-size:12px; line-height:1.4; white-space:nowrap; box-shadow:0 3px 8px #131c3a1c; }
+.g-title .g-glyph {color:var(--grass)}
+@media (prefers-reduced-motion:no-preference) {
+  .garden-chart .g-sway { animation:g-soft-wind 5.5s ease-in-out infinite alternate; animation-delay:var(--lag); }
+  .garden-chart .g-bloom { transition:transform .4s cubic-bezier(.35,1.45,.65,1); transform:rotate(var(--lean,0deg)); }
+  .garden-chart .g-star {animation:g-twinkle 4s ease-in-out infinite alternate;animation-delay:var(--lag)}
+  .garden-chart .g-spark {animation:g-hover 7s ease-in-out infinite alternate;animation-delay:var(--lag)}
+  @keyframes g-soft-wind { 0%{ transform:rotate(-2deg) } 60%{ transform:rotate(1deg) } 80%{ transform:rotate(-.5deg) } 100%{transform:rotate(2.3deg)} }
+  @keyframes g-hover { 0%{transform:translate(-8px,2px);opacity:.25} 65%{transform:translate(2px,-6px);opacity:.95} 100%{ transform:translate(7px,-3px);opacity:.4 } }
+  @keyframes g-twinkle { from{opacity:.2}to{opacity:1} }
+}

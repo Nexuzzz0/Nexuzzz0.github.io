@@ -1,0 +1,65 @@
+html:root:not([data-night=true]){
+ --paper:#f5f4ee;--sheet:#fffefaf7;--accent:#25675e;--hint:#628983;--quiet:#64726e;--heading:#1d3537;--ink:#2d3e3e;--wash:#bcd9d38f;--warm:#f9dcab69;--soft:#5a877b15;--edge:#526d601d;--shade2:#3d4d3c0c;--rule:#55796309;--beam:#527e78
+}
+html[data-night=true]{--paper:#1a1e20;--sheet:#252a2bf5;--wash:#35556570;--warm:#95613830;--soft:#f5d08912;--edge:#faf1da19}
+html body .column-main .article .title.is-3,html body .note .title a{color:var(--heading)}
+html body .article .content p{text-wrap:pretty}
+html body .note .article .content{max-width:none;text-wrap:pretty}
+html body .note .article .title.is-3,html body .letter-detail .title.is-3{letter-spacing:-.022em}
+html body .card.note:hover .title a{color:var(--accent)}
+html body .card.note:hover{transform:translateY(-1px)}
+html body .note:hover .postage{transform:translateY(-2px) rotate(1deg) scale(1.035)}
+html body .postage{width:64px;top:22px;right:29px;filter:drop-shadow(0 .7px .5px #503c2844) drop-shadow(0 3px 3px #39291521)}
+html body .postage:before{display:none}
+html body .postage>svg:first-child{width:100%;left:0;top:0;box-shadow:none}
+html body .postage .postmark{width:82px;left:-62%;top:48%;opacity:.66;transform:rotate(-17deg);color:#34555b}
+html[data-night=true] body .postage .postmark{color:#ead9b8;opacity:.85}
+html[data-night=true] body .postage{filter:brightness(.91) saturate(.89) drop-shadow(0 3px 6px #1116)}
+html body .article.letter-detail{position:relative}
+html body .article.letter-detail :is(.title,.byline),html body .note .article :is(.title,.byline){padding-right:99px}
+html body .letter-detail .content{margin-top:20px}
+.letter-tools{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 2px 12px}
+.letter-tools a{display:inline-flex;align-items:center;gap:6px;color:var(--accent);padding:10px 4px;font-size:14px}
+html body .letter-tools .read-switch{margin:0;position:static;min-height:40px}
+html body.reading .letter-detail .postage{display:none}
+html body.reading .letter-detail :is(.title,.byline){padding-right:0}
+html body .garden-chart button.g-plate{display:block;width:100%;box-sizing:border-box;padding:0;border:0;cursor:pointer;outline-offset:4px;line-height:1;margin-bottom:13px;isolation:isolate;background:linear-gradient(173deg,var(--sky),var(--fog) 68%)}
+.alpine-window[data-hour=morning]{--sky:#a5ccdc;--fog:#fff1d3;--ridge:#82a5b7;--cliff:#63859e;--snow:#fff6e4;--hill:#95b1b9;--mist:#cedde0;--near:#77a68a;--valley:#afc4a4;--pines:#608882;--grass:#3c7065;--soil:#355e52;--sun:#f4b75e;--roof:#be6042;--light:#ffc878;--back:#fff5d9;--leaf:#80b99c;--stem:#80b890;--petal:#ffd575;--bird:#48748b}
+.alpine-window[data-hour=sunset]{--sky:#d69383;--fog:#ffdea0;--ridge:#b47468;--cliff:#925668;--snow:#ffcc97;--mist:#f7ceb2;--hill:#ba8586;--near:#977e6d;--valley:#c7a078;--pines:#796875;--grass:#545663;--soil:#334554;--sun:#fff3bf;--roof:#a74339;--back:#f9ba7b;--light:#ffef9a;--stem:#99a677;--leaf:#b7b879;--petal:#ffb84b;--bird:#705363}
+.alpine-window[data-hour=moon]{--sky:#132747;--fog:#66829a;--ridge:#435b78;--cliff:#354668;--snow:#b8cde2;--mist:#526b8d;--hill:#435779;--pines:#283e58;--valley:#405d67;--near:#304f5b;--grass:#203948;--soil:#162b37;--light:#ffe6a2;--sun:#ffe2a5;--back:#b17754;--roof:#613e3b;--stem:#6f9c95;--leaf:#89b7ae;--petal:#ffdf94}
+html .alpine-window[data-hour] .g-night{display:none}
+html .alpine-window[data-hour] .g-day{display:inline}
+html .alpine-window[data-hour=moon] .g-day{display:none}
+html .alpine-window[data-hour=moon] .g-night{display:inline}
+
+.alpine-window[data-hour=morning] .cabin-light{opacity:.15}
+.alpine-window[data-hour=moon] .hill-mist{opacity:.24}
+.alpine-window[data-hour=sunset] .hill-mist{opacity:.38}
+.alpine-window .time-label{position:absolute;left:8px;bottom:7px;padding:4px 7px;font:500 11px/1.2 -apple-system,sans-serif;background:#10252bb5;border:1px solid #fff4;color:white;border-radius:24px;opacity:0;transition:opacity .2s}
+.alpine-window:is(:hover,:focus-visible) .time-label{opacity:1}
+@media(hover:none){.alpine-window .time-label{opacity:1}}
+@media(prefers-reduced-motion:no-preference){
+ .alpine-window .high-cloud{animation:alpine-drift 18s ease-in-out infinite alternate}
+ .alpine-window .hill-mist{animation:alpine-drift 13s ease-in-out infinite alternate-reverse}
+ .alpine-window .chimney{animation:alpine-smoke 4s ease-in-out infinite alternate}
+ .alpine-window .birds{animation:alpine-birds 10s ease-in-out infinite alternate}
+ @keyframes alpine-drift{from{transform:translateX(-13px)}to{transform:translateX(16px)}}
+ @keyframes alpine-smoke{from{transform:translate(0,0);opacity:.73}to{transform:translate(-2px,-3px);opacity:.2}}
+ @keyframes alpine-birds{to{transform:translate(9px,-3px)}}
+}
+@media(max-width:820px){
+ html body .postage{width:45px;top:16px;right:17px}
+ html body .postage .postmark{width:48px;top:60%;left:-34%}
+ html body .article.letter-detail :is(.title,.byline),html body .note .article :is(.title,.byline){padding-right:54px}
+ html body .letter-detail .title.is-3{font-size:20px!important}
+}
+@media(max-width:360px){html body .postage{width:40px;right:13px}html body .postage .postmark{width:43px}html body .article.letter-detail :is(.title,.byline),html body .note .article :is(.title,.byline){padding-right:45px}}
+@media(prefers-reduced-motion:reduce){html body .note:hover .postage,html body .column-main .card.note:hover{transform:none}}
+
+html body .note .article .content p{text-wrap:balance}
+html body .letter-detail .content p:has(>em:only-child){font-size:14px;color:var(--quiet);padding:7px 13px;border-left:2px solid var(--hint);margin-top:24px}
+html body .letter-detail .content p>em:only-child{font-style:normal}
+html body .article .byline span{white-space:nowrap}
+html body .article .byline a{white-space:nowrap}
+html body .letter-detail .title{overflow-wrap:anywhere}
+@media(max-width:365px){html body .article .byline{font-size:11px;gap:5px}html body .article .byline a{gap:5px;font-size:11px}}
